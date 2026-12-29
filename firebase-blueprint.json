@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "MadrasahSettings": {
+      "title": "MadrasahSettings",
+      "description": "Institutional profile and header configuration for MI Muhammadiyah Sains Qur'an.",
+      "type": "object",
+      "properties": {
+        "supervisingBody": { "type": "string", "maxLength": 150 },
+        "schoolName": { "type": "string", "maxLength": 150 },
+        "nsm": { "type": "string", "maxLength": 50 },
+        "npsn": { "type": "string", "maxLength": 50 },
+        "address": { "type": "string", "maxLength": 300 },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "principalNip": { "type": "string", "maxLength": 50 },
+        "treasurerName": { "type": "string", "maxLength": 120 },
+        "treasurerNip": { "type": "string", "maxLength": 50 },
+        "logoUrl": { "type": "string", "maxLength": 150000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["schoolName", "nsm", "npsn", "address", "academicYear", "principalName", "treasurerName", "updatedAt", "updatedBy"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Rombel or class definition in the madrasah.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 60 },
+        "grade": { "type": "string", "maxLength": 20 },
+        "homeroomTeacherId": { "type": "string", "maxLength": 128 },
+        "homeroomTeacherName": { "type": "string", "maxLength": 120 },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "grade", "academicYear", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user role and homeroom class mapping.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 150 },
+        "nip": { "type": "string", "maxLength": 50 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["admin", "wali_kelas"] },
+        "requestedRole": { "type": "string", "enum": ["admin", "wali_kelas"] },
+        "taskDescription": { "type": "string", "maxLength": 200 },
+        "assignedClassId": { "type": "string", "maxLength": 64 },
+        "assignedClassName": { "type": "string", "maxLength": 60 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student master data and aggregated savings balance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nis": { "type": "string", "maxLength": 30 },
+        "nisn": { "type": "string", "maxLength": 30 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "classId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 60 },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "guardianPhone": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["aktif", "lulus", "pindah", "nonaktif"] },
+        "balance": { "type": "number" },
+        "totalDeposit": { "type": "number" },
+        "totalWithdraw": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nis", "fullName", "gender", "classId", "className", "guardianName", "status", "balance", "totalDeposit", "totalWithdraw", "createdAt", "updatedAt"]
+    },
+    "SavingsTransaction": {
+      "title": "SavingsTransaction",
+      "description": "Immutable savings deposit or withdrawal ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentNis": { "type": "string", "maxLength": 30 },
+        "classId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 60 },
+        "type": { "type": "string", "enum": ["deposit", "withdraw"] },
+        "amount": { "type": "number" },
+        "balanceBefore": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "note": { "type": "string", "maxLength": 300 },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "recordedByName": { "type": "string", "maxLength": 120 },
+        "isOverdraftOverride": { "type": "boolean" },
+        "overrideReason": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["valid", "cancelled"] },
+        "cancelledBy": { "type": "string", "maxLength": 128 },
+        "cancelReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "classId", "className", "type", "amount", "balanceBefore", "balanceAfter", "date", "monthKey", "note", "recordedBy", "recordedByName", "status", "createdAt"]
+    },
+    "BankDeposit": {
+      "title": "BankDeposit",
+      "description": "Separate per-student record of student savings funds deposited by a teacher or admin to a bank or third party. Does not alter main student savings balances.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentNis": { "type": "string", "maxLength": 30 },
+        "classId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 60 },
+        "destinationType": { "type": "string", "enum": ["bank", "pihak_ketiga"] },
+        "destinationName": { "type": "string", "maxLength": 120 },
+        "accountNumber": { "type": "string", "maxLength": 60 },
+        "referenceNumber": { "type": "string", "maxLength": 60 },
+        "amount": { "type": "number" },
+        "mainSavingsSnapshot": { "type": "number" },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "note": { "type": "string", "maxLength": 300 },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "recordedByName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["valid", "cancelled"] },
+        "cancelledBy": { "type": "string", "maxLength": 128 },
+        "cancelReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "className", "destinationType", "destinationName", "amount", "mainSavingsSnapshot", "date", "monthKey", "note", "recordedBy", "recordedByName", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/madrasah": {
+      "schema": { "$ref": "#/entities/MadrasahSettings" },
+      "description": "Global madrasah profile, Kop Cetak metadata, and branding settings."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "List of classes (rombel) in MI Muhammadiyah Sains Qur'an."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing role (admin/wali_kelas) and assignedClassId."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student records and current savings balances."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/SavingsTransaction" },
+      "description": "Chronological savings deposit and withdrawal ledger."
+    },
+    "/bank_deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/BankDeposit" },
+      "description": "Separate record of savings deposited to a bank or third party per class/teacher, isolated from main student balances."
+    }
+  }
+}

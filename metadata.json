@@ -1,0 +1,8 @@
+{
+  "name": "SiTabung MSQ",
+  "description": "Aplikasi Tabungan Siswa MI Muhammadiyah Sains Qur'an berbasis Firebase dan Google Apps Script",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
